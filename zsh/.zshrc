@@ -11,9 +11,6 @@ autoload -Uz compinit
 compinit
 # End of Docker CLI completions
 
-# fnm setup
-eval "$(fnm env --use-on-cd)"
-
 # Added by LM Studio CLI (lms)
 export PATH="$PATH:$HOME/.lmstudio/bin"
 # End of LM Studio CLI section
@@ -66,9 +63,6 @@ fi
 alias sp='sesh-picker'
 alias hp='herdr-picker'
 
-# Hermes Agent — ensure ~/.local/bin is on PATH
-export PATH="$HOME/.local/bin:$PATH"
-
 # bun completions
 [ -s "$HOME/.bun/_bun" ] && source "$HOME/.bun/_bun"
 
@@ -84,3 +78,8 @@ export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
 # (~/.local/bin/ornith, already on PATH above) — no alias needed here.
 
 if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
+
+# fnm last: its per-shell Node dir must come before ~/.local/bin, which holds
+# Hermes's bundled node/npm symlinks (~/.hermes/node) and would otherwise
+# shadow the version fnm selects. Keep this at the end of the file.
+eval "$(fnm env --use-on-cd)"
