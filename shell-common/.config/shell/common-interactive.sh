@@ -67,3 +67,44 @@ alias gl='git lg'
 
 # lab
 alias lab-fix-term='infocmp -x | ssh wk "tic -x /dev/stdin" && infocmp -x | ssh hermes "tic -x /dev/stdin"'
+
+# secrets: macOS Keychain lookups (generic passwords, looked up by service name).
+#   sec NAME      copy to the clipboard (cleared after 45 s if unchanged)
+#   sec -p NAME   print to stdout, e.g. TOKEN=$(sec -p cf-token)
+#   sec           list short names and every lab Keychain item
+# NAME is a short name below or any full Keychain service name.
+_sec_service() {
+  case "$1" in
+    sso-patrick) echo authelia-patrick ;;
+    sso-cooper) echo authelia-cooper ;;
+    sso-owui-client) echo authelia-oidc-open-webui ;;
+    owui-admin) echo open-webui-admin ;;
+    llm-master) echo litellm-master-key ;;
+    llm-*) echo "litellm-key-${1#llm-}" ;; # llm-cooper, llm-owui-patrick, llm-owui-images
+    cf-token) echo cloudflare-dns-api-token ;;
+    restic) echo restic-darkrock-copy1 ;;
+    unifi) echo unifi-api ;;
+    *) echo "$1" ;;
+  esac
+}
+sec() {
+  if [ "$(uname)" != Darwin ]; then echo "sec: macOS Keychain only" >&2; return 1; fi
+  local print=0
+  [ "$1" = "-p" ] && { print=1; shift; }
+  if [ -z "$1" ]; then
+    echo "short names: sso-patrick sso-cooper sso-owui-client owui-admin llm-master llm-<key> cf-token restic unifi"
+    echo "keychain:"
+    security dump-keychain 2>/dev/null | sed -n 's/.*"svce"<blob>="\(.*\)"/  \1/p' |
+      grep -E 'authelia|litellm|open-webui|opendesign|cloudflare|restic|unifi' | sort -u
+    return 0
+  fi
+  local svc val
+  svc=$(_sec_service "$1")
+  val=$(security find-generic-password -s "$svc" -w 2>/dev/null) || {
+    echo "sec: no Keychain item '$svc'" >&2; return 1; }
+  if [ "$print" = 1 ]; then printf '%s\n' "$val"; return 0; fi
+  printf '%s' "$val" | pbcopy
+  echo "copied $svc (clears in 45 s)"
+  ( sleep 45; [ "$(pbpaste)" = "$val" ] && printf '' | pbcopy ) >/dev/null 2>&1 &
+  disown 2>/dev/null
+}
