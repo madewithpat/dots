@@ -77,11 +77,11 @@ else
   echo "==> herdr already installed, skipping."
 fi
 
-# ── Step 5c: Install oh-my-pi (omp) — macOS only for now, see stow.sh ─────────
-if [[ "$(uname)" == "Darwin" ]] && ! command -v omp &>/dev/null; then
+# ── Step 5c: Install oh-my-pi (omp) ───────────────────────────────────────────
+if ! command -v omp &>/dev/null; then
   echo "==> Installing oh-my-pi (omp)..."
   curl -fsSL https://omp.sh/install | sh
-elif [[ "$(uname)" == "Darwin" ]]; then
+else
   echo "==> omp already installed, skipping."
 fi
 

@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "daemon": {
+    "listen": "127.0.0.1:7767",
+    "mcp": {
+      "injectIntoAgents": true
+    },
+    "browserTools": {
+      "enabled": true
+    },
+    "terminalProfiles": [
+      {
+        "id": "profile_mvlgv2rz_wga1z95vr1",
+        "name": "Oh My Pi",
+        "command": "omp",
+        "args": [
+          "{{{prompt}}}"
+        ]
+      },
+      {
+        "id": "claude",
+        "name": "Claude Code",
+        "command": "claude",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "claude"
+      },
+      {
+        "id": "codex",
+        "name": "Codex",
+        "command": "codex",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "codex"
+      },
+      {
+        "id": "opencode",
+        "name": "OpenCode",
+        "command": "opencode",
+        "args": [
+          "--prompt={{{prompt}}}"
+        ],
+        "icon": "opencode"
+      },
+      {
+        "id": "pi",
+        "name": "Pi",
+        "command": "pi",
+        "args": [
+          "{{{prompt}}}"
+        ],
+        "icon": "pi"
+      }
+    ],
+    "agentProfiles": [
+      {
+        "id": "agent_profile_mvq4wdi3_w1we3da8d4a",
+        "name": "Claude Opus 5.5",
+        "icon": "rocket",
+        "provider": "omp",
+        "model": "anthropic/claude-opus-5-5",
+        "modeId": "full",
+        "thinkingOptionId": "auto"
+      }
+    ],
+    "cors": {
+      "allowedOrigins": [
+        "https://app.paseo.sh"
+      ]
+    },
+    "relay": {
+      "enabled": true
+    }
+  },
+  "app": {
+    "baseUrl": "https://app.paseo.sh"
+  },
+  "pluginsEnabled": true,
+  "agents": {
+    "providers": {
+      "omp": {
+        "paseoTools": {
+          "disabledTools": [
+            "create_workspace",
+            "list_workspaces",
+            "archive_workspace",
+            "create_agent",
+            "send_agent_prompt",
+            "get_agent_status",
+            "list_agents",
+            "cancel_agent",
+            "archive_agent",
+            "kill_agent",
+            "update_agent",
+            "rename_workspace",
+            "list_workspace_scripts",
+            "start_workspace_script",
+            "stop_workspace_script",
+            "list_terminals",
+            "create_terminal",
+            "kill_terminal",
+            "capture_terminal",
+            "send_terminal_keys",
+            "create_schedule",
+            "create_heartbeat",
+            "delete_heartbeat",
+            "list_schedules",
+            "inspect_schedule",
+            "pause_schedule",
+            "resume_schedule",
+            "delete_schedule",
+            "update_schedule",
+            "schedule_logs",
+            "run_schedule_once",
+            "list_providers",
+            "list_models",
+            "list_profiles",
+            "inspect_provider",
+            "get_agent_activity",
+            "set_agent_mode",
+            "list_pending_permissions",
+            "respond_to_permission"
+          ]
+        },
+        "enabled": true
+      },
+      "claude": {
+        "paseoTools": {
+          "disabledTools": [
+            "create_workspace",
+            "list_workspaces",
+            "archive_workspace",
+            "create_agent",
+            "send_agent_prompt",
+            "get_agent_status",
+            "list_agents",
+            "cancel_agent",
+            "archive_agent",
+            "kill_agent",
+            "update_agent",
+            "rename_workspace",
+            "list_workspace_scripts",
+            "start_workspace_script",
+            "stop_workspace_script",
+            "list_terminals",
+            "create_terminal",
+            "kill_terminal",
+            "capture_terminal",
+            "send_terminal_keys",
+            "create_schedule",
+            "create_heartbeat",
+            "delete_heartbeat",
+            "list_schedules",
+            "inspect_schedule",
+            "pause_schedule",
+            "resume_schedule",
+            "delete_schedule",
+            "update_schedule",
+            "schedule_logs",
+            "run_schedule_once",
+            "list_providers",
+            "list_models",
+            "list_profiles",
+            "inspect_provider",
+            "get_agent_activity",
+            "set_agent_mode",
+            "list_pending_permissions",
+            "respond_to_permission"
+          ]
+        }
+      },
+      "opencode": {
+        "enabled": false
+      },
+      "antigravity": {
+        "enabled": false
+      },
+      "muse": {
+        "enabled": false
+      }
+    }
+  }
+}

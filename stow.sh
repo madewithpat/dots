@@ -6,10 +6,14 @@ TARGET="$HOME"
 SIMULATE=false
 
 # Shell and OS are independent axes — see PLAN.md Conventions.
-UNIVERSAL=(git shell-common tmux herdr starship claude nvim worktrunk dvc scripts)
+# omp is universal (the CLI has no OS constraint); ornith and omp-ggt stay
+# Darwin-only — ornith is this Mac's local-LLM server, and omp-ggt hasn't been
+# evaluated for Linux. paseo (the Paseo daemon) is Linux-only: on the Mac the
+# desktop app bundles its own daemon.
+UNIVERSAL=(git shell-common tmux herdr starship claude nvim worktrunk dvc scripts omp)
 case "$(uname)" in
-  Darwin) PACKAGES=("${UNIVERSAL[@]}" zsh ghostty ornith omp omp-ggt) ;;
-  Linux)  PACKAGES=("${UNIVERSAL[@]}" bash) ;;
+  Darwin) PACKAGES=("${UNIVERSAL[@]}" zsh ghostty ornith omp-ggt) ;;
+  Linux)  PACKAGES=("${UNIVERSAL[@]}" bash paseo) ;;
   *)      PACKAGES=("${UNIVERSAL[@]}") ;;
 esac
 
@@ -54,7 +58,53 @@ else
   echo "==> Applying stow packages: ${PACKAGES[*]}"
 fi
 
-stow "${STOW_FLAGS[@]}" "${PACKAGES[@]}"
+# paseo is copied, not stowed: the Paseo apps save settings (terminal and agent
+# profiles, plugins, relay) into ~/.paseo/config.json, which would replace a
+# symlink or write through it into this repo. A live copy that differs from the
+# repo is kept as <file>.bak.<timestamp>. Edit paseo/ here, re-run stow.sh, then
+# `paseo reload` (listen-address changes need `systemctl --user restart paseo`).
+_install_copy() {
+  local source="$1" target="$2" mode="$3" backup
+  if $SIMULATE; then
+    echo "COPY: $target (from ${source#"$SCRIPT_DIR"/})"
+    return
+  fi
+  mkdir -p "$(dirname "$target")"
+  [[ -L "$target" ]] && rm -f "$target"
+  if [[ -f "$target" ]]; then
+    cmp -s "$source" "$target" && return
+    backup="$target.bak.$(date +%Y%m%d-%H%M%S)"
+    cp -p "$target" "$backup"
+    echo "BACKUP: $backup (live copy had local changes)"
+  fi
+  install -m "$mode" "$source" "$target"
+  echo "COPY: $target"
+}
+
+STOW_PACKAGES=()
+HAS_PASEO_PACKAGE=false
+for package in "${PACKAGES[@]}"; do
+  if [[ "$package" == "paseo" ]]; then
+    HAS_PASEO_PACKAGE=true
+  else
+    STOW_PACKAGES+=("$package")
+  fi
+done
+
+if ((${#STOW_PACKAGES[@]} > 0)); then
+  stow "${STOW_FLAGS[@]}" "${STOW_PACKAGES[@]}"
+fi
+
+if $HAS_PASEO_PACKAGE; then
+  echo "==> Copying Paseo daemon config and unit (not symlinked — see stow.sh for why)..."
+  _install_copy "$SCRIPT_DIR/paseo/.paseo/config.json" "$TARGET/.paseo/config.json" 0600
+  _install_copy "$SCRIPT_DIR/paseo/.config/systemd/user/paseo.service" "$TARGET/.config/systemd/user/paseo.service" 0644
+  if ! $SIMULATE && command -v paseo &>/dev/null && systemctl --user show-environment &>/dev/null; then
+    echo "==> Enabling Paseo daemon..."
+    systemctl --user daemon-reload
+    systemctl --user enable --now paseo.service
+  fi
+fi
 
 if $SIMULATE; then
   echo "==> Simulation complete. Re-run without --simulate to apply."

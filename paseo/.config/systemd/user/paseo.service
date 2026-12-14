@@ -1,0 +1,15 @@
+[Unit]
+Description=Paseo daemon
+After=network-online.target
+
+[Service]
+# paseo is a bun global (bun-globals.txt). Its shim runs under node, which
+# comes from Linuxbrew; the terminals the daemon spawns need omp/claude on
+# PATH too, hence ~/.bun/bin and ~/.local/bin.
+ExecStart=%h/.bun/bin/paseo daemon run
+Environment=PATH=%h/.local/bin:%h/.bun/bin:/home/linuxbrew/.linuxbrew/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

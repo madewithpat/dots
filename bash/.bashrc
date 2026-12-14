@@ -9,6 +9,11 @@ elif [[ -d /usr/local/Homebrew ]]; then
 fi
 
 # ── PATH additions ────────────────────────────────────────────────────────────
+# bun lives here (not .bash_profile) so non-login interactive shells — herdr
+# panes, nested bash — get omp/bun too. Added before ~/.local/bin so
+# scripts/.local/bin/qmd overrides bun's qmd shim, which can't run without node.
+export BUN_INSTALL="$HOME/.bun"
+export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # ── History ───────────────────────────────────────────────────────────────────

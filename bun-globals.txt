@@ -8,3 +8,7 @@
 # .local/bin/dvc wrapper shells out to. Without this, `dvc` resolves on PATH
 # but every subcommand fails with "devcontainer: command not found".
 @devcontainers/cli
+
+# @getpaseo/cli provides `paseo`, run as a daemon on Linux hosts by the paseo
+# package's systemd unit (ExecStart=~/.bun/bin/paseo).
+@getpaseo/cli
