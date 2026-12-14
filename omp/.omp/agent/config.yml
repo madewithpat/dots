@@ -1,4 +1,4 @@
-setupVersion: 2
+setupVersion: 3
 statusLine:
   preset: custom
   separator: none
@@ -19,8 +19,9 @@ statusLine:
       showUnstaged: true
       showUntracked: true
     model:
-      showThinkingLevel: true
+      showThinkingLevel: false
   contextLine: embedded
+  compactThinkingLevel: true
 github:
   enabled: true
 vault:
@@ -31,16 +32,37 @@ task:
   maxConcurrency: 8
   enableEffort: true
   maxRecursionDepth: 1
+  agentModelOverrides:
+    designer: anthropic/claude-sonnet-5
+    librarian: anthropic/claude-sonnet-5
+    reviewer: anthropic/claude-opus-5
+    scout: anthropic/claude-haiku-4-5
+    security-reviewer: anthropic/claude-opus-5
+    sonic: anthropic/claude-haiku-4-5
+    task: anthropic/claude-sonnet-5
   showResolvedModelBadge: true
 composer:
   shape: rule
 modelRoles:
   default: anthropic/claude-opus-5-5
-  tiny: apple/on-device
+  smol: anthropic/claude-haiku-4-5:auto
+  slow: anthropic/claude-opus-5:auto
 defaultThinkingLevel: auto
 theme:
   dark: dark-tokyo-night
   light: light-tokyo-night
 symbolPreset: nerd
 display:
-  showTokenUsage: true
+  usage:
+    items:
+      - turn.time
+      - turn.tokens
+      - turn.cost
+      - request.stamp
+      - request.input
+      - request.output
+      - request.cache
+      - request.ttft
+      - request.rate
+update:
+  auto: true
