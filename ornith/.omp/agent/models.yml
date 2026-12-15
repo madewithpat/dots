@@ -25,3 +25,7 @@ providers:
         name: Ornith-1.5-35B-A3B (local, this Mac)
         contextWindow: 80000
         maxTokens: 8192
+  # Self-hosted LiteLLM gateway (ai-services VM 158, behind the edge).
+  # baseUrl set here so discovery works without LITELLM_BASE_URL in omp's env.
+  litellm:
+    baseUrl: https://litellm.outler.cloud/v1

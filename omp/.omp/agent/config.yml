@@ -44,3 +44,8 @@ theme:
 symbolPreset: nerd
 display:
   showTokenUsage: true
+retry:
+  fallbackOn: usage-limit
+  fallbackChains:
+    anthropic/*:
+      - litellm/default

@@ -78,6 +78,8 @@ _sec_service() {
     sso-patrick) echo authelia-patrick ;;
     sso-cooper) echo authelia-cooper ;;
     sso-owui-client) echo authelia-oidc-open-webui ;;
+    sso-todo-client) echo authelia-oidc-opentodo ;;
+    todo-owner) echo opentodo-owner ;;
     owui-admin) echo open-webui-admin ;;
     llm-master) echo litellm-master-key ;;
     llm-*) echo "litellm-key-${1#llm-}" ;; # llm-cooper, llm-owui-patrick, llm-owui-images
@@ -92,10 +94,10 @@ sec() {
   local print=0
   [ "$1" = "-p" ] && { print=1; shift; }
   if [ -z "$1" ]; then
-    echo "short names: sso-patrick sso-cooper sso-owui-client owui-admin llm-master llm-<key> cf-token restic unifi"
+    echo "short names: sso-patrick sso-cooper sso-owui-client sso-todo-client todo-owner owui-admin llm-master llm-<key> cf-token restic unifi"
     echo "keychain:"
     security dump-keychain 2>/dev/null | sed -n 's/.*"svce"<blob>="\(.*\)"/  \1/p' |
-      grep -E 'authelia|litellm|open-webui|opendesign|cloudflare|restic|unifi' | sort -u
+      grep -E 'authelia|litellm|open-webui|opendesign|opentodo|beszel|ses-smtp|cloudflare|restic|unifi' | sort -u
     return 0
   fi
   local svc val
