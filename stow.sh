@@ -10,7 +10,7 @@ SIMULATE=false
 # Darwin-only — ornith is this Mac's local-LLM server, and omp-ggt hasn't been
 # evaluated for Linux. paseo (the Paseo daemon) is Linux-only: on the Mac the
 # desktop app bundles its own daemon.
-UNIVERSAL=(git shell-common tmux herdr starship claude nvim worktrunk dvc scripts omp)
+UNIVERSAL=(git shell-common tmux herdr rex starship claude nvim worktrunk dvc scripts omp)
 case "$(uname)" in
   Darwin) PACKAGES=("${UNIVERSAL[@]}" zsh ghostty ornith omp-ggt) ;;
   Linux)  PACKAGES=("${UNIVERSAL[@]}" bash paseo) ;;

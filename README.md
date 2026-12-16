@@ -21,6 +21,7 @@ git clone git@github.com:madewithpat/dots.git ~/dots && ~/dots/bootstrap.sh
 | `bash`   | `~/.bashrc`, `~/.bash_profile`  | Linux |
 | `zsh`    | `~/.zshrc`                       | macOS |
 | `ghostty` | `~/.config/ghostty/config` — FiraCode Nerd Font, `TokyoNight Day`/`TokyoNight Moon` pair; includes the local, untracked `~/.config/ghostty/theme-mode` (`window-theme = light|dark`, written by `herdr-theme`) so dark/light is toggled on command instead of following macOS | macOS |
+| `rex`    | `~/.config/rex/init.lua` — vim-aware `C-hjkl` across Rex panes (pairs with `nvim/lua/plugins/smart-splits.lua` + `smart-splits-backend-rex`) | universal |
 | `tmux`   | `~/.tmux.conf`                  | universal |
 | `herdr`  | `~/.config/herdr/config.toml` — tmux-style `prefix+|`/`prefix+-` splits, `prefix+f` folder→workspace picker, `prefix+!` break pane to tab, `prefix+shift+hjkl` swap panes, `prefix+space` / `prefix+alt+1..4` tmux-style layouts (`scripts/herdr-layout`), theme follows terminal dark/light; vim-aware `C-hjkl` via `scripts/herdr-smart-nav` (pairs with `nvim/lua/plugins/smart-splits.lua` + `lua/herdr_smart_splits.lua`) | universal |
 | `starship` | `~/.config/starship.toml`     | universal |
